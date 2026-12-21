@@ -1844,3 +1844,17 @@ flowchart TD
 なお、本説明は、文章題の立式において特定の順序を要求することの数学的な正当性を示したものではありません。
 
 自然数の乗法における入力の数学的な区別と、文章題に含まれる数量を乗法の各入力にどのように対応付けるかという問題は、別途考える必要があります。
+
+## License
+
+- Documents: CC BY-NC 4.0
+- Source code: PolyForm Noncommercial License 1.0.0
+
+Non-commercial use is permitted under the terms
+of the respective licenses.
+
+For commercial use, please contact the copyright
+holder to obtain prior permission.
+
+非商用利用は、各ライセンスの条件に従い自由に行えます。
+商用利用については、事前に著作権者にご相談ください。

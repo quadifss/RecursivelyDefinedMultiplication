@@ -194,56 +194,7 @@ $$
 
 最終的に、最初に求めようとしていた $m(2,3)$ の値が求まります。
 
-```mermaid
-flowchart TB
-
-    subgraph DEF["演算 m の再帰的定義"]
-        D1["m(x,0) = 0　(1)"]
-        D2["m(x,S(y)) = m(x,y) + x　(2)"]
-    end
-
-    subgraph MAIN["m(2,3) の値を求める過程"]
-        direction LR
-
-        subgraph LEFT["再帰的な展開"]
-            direction TB
-            L3["m(2,3)<br/>式(2)を適用"]
-            L2["m(2,2)<br/>式(2)を適用"]
-            L1["m(2,1)<br/>式(2)を適用"]
-            L0["m(2,0)<br/>式(1)を適用"]
-
-            L3 -->|"第二の入力を1減らす"| L2
-            L2 -->|"第二の入力を1減らす"| L1
-            L1 -->|"第二の入力を1減らす"| L0
-        end
-
-        subgraph RIGHT["定義を適用して値を求める"]
-            direction TB
-            R3["式(2)：x=2, y=2<br/>m(2,3) = m(2,2) + 2<br/>= 4 + 2 = 6"]
-            R2["式(2)：x=2, y=1<br/>m(2,2) = m(2,1) + 2<br/>= 2 + 2 = 4"]
-            R1["式(2)：x=2, y=0<br/>m(2,1) = m(2,0) + 2<br/>= 0 + 2 = 2"]
-            R0["式(1)：x=2<br/>m(2,0) = 0"]
-
-            R3 <--|"結果：4"| R2
-            R2 <--|"結果：2"| R1
-            R1 <--|"結果：0"| R0
-        end
-
-        L0 --> R0
-    end
-
-    DEF ~~~ MAIN
-
-    classDef definition fill:#f1f5f9,stroke:#64748b,color:#1e293b
-    classDef expansion fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    classDef calculation fill:#f0fdfa,stroke:#0d9488,color:#134e4a
-    classDef basecase fill:#fff7ed,stroke:#d97706,color:#7c2d12
-
-    class D1,D2 definition
-    class L3,L2,L1 expansion
-    class R3,R2,R1 calculation
-    class L0,R0 basecase
-```
+![再帰的定義による繰り返し計算](./recursive_calc.svg)
 
 **図1：式(1)および式(2)を繰り返し適用して値を求める過程**
 
@@ -260,15 +211,6 @@ m(2,3)&=m(2,2)+2\\
 $$
 
 つまり、0から始めて2を3回加える計算になっています。
-
-```mermaid
-flowchart LR
-    A["0"] -->|"+2"| B["2"]
-    B -->|"+2"| C["4"]
-    C -->|"+2"| D["6"]
-```
-
-**図2：0から始めて2を3回加える計算**
 
 このように、わずか2行の定義であっても、その定義を繰り返し適用することで、任意の二つの自然数について $m$ の値を求めることができます。
 
@@ -302,29 +244,6 @@ $m(x,a)$ の二つの入力について考えると、
 - 第二の入力 $a$ は、再帰的な展開の途中で1ずつ減少し、何回加えるかを定める数です。
 
 ここでは、前者を被乗数、後者を乗数と呼ぶことにします。
-
-```mermaid
-flowchart TD
-    M["m(x,a)"]
-    M --> X["第一の入力 x"]
-    M --> A["第二の入力 a"]
-
-    X --> X1["被乗数"]
-    A --> A1["乗数"]
-
-    X1 --> X2["繰り返し加えられる数"]
-    A1 --> A2["何回加えるかを定める数"]
-
-    X2 --> X3["再帰的な展開中に変化しない"]
-    A2 --> A3["再帰的な展開中に1ずつ減少する"]
-
-    classDef multiplicand fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef multiplier fill:#ffedd5,stroke:#d97706,color:#7c2d12
-    class X,X1,X2,X3 multiplicand
-    class A,A1,A2,A3 multiplier
-```
-
-**図3：今回示した再帰的定義における二つの入力の役割**
 
 例えば、二つの入力をそれぞれ変更すると、以下のようになります。
 

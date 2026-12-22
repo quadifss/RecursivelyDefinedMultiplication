@@ -792,3 +792,42 @@ q:U\to\mathbb{N}
 さらに、その区別を児童が理解しているかどうかを、答案に記載された式の順序によって評価することの妥当性も、別途検討する必要があります。
 
 本稿が、かけ算順序問題における数学的な議論の前提を整理する一助となれば幸いです。
+
+
+## License
+
+Copyright © 2026 quad ifs
+
+- Documents: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- Source code: [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)
+
+Non-commercial use is permitted under the terms of the respective licenses.
+
+For commercial use requiring permission, please contact the copyright holder in advance.
+
+非商用利用は、各ライセンスの条件に従い自由に行えます。
+著作権者の許諾を必要とする商用利用については、事前にご相談ください。
+
+### Attribution / クレジット表記
+
+#### Documents / 文書
+
+Author: quad ifs
+
+Please provide appropriate attribution in accordance with CC BY-NC 4.0.
+
+When sharing unmodified documents or portions thereof, including figures, on social media such as X, a link to the original document or repository containing the required attribution and license information is sufficient for attribution.
+
+If modifications have been made, please also indicate that the material has been modified.
+
+CC BY-NC 4.0に従い、適切なクレジット表記を行ってください。
+
+X等のSNS上で、文書またはその一部（図を含む）を改変せずに共有する場合は、必要な著作者情報およびライセンス情報が記載された元の文書またはリポジトリへのリンクをもって、クレジット表記とすることができます。
+
+改変を行った場合は、その旨も明記してください。
+
+#### Source code / ソースコード
+
+Please comply with the notice requirements of the PolyForm Noncommercial License 1.0.0.
+
+ソースコードについては、PolyForm Noncommercial License 1.0.0が定める通知義務に従ってください。

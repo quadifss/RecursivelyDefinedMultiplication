@@ -195,20 +195,54 @@ $$
 最終的に、最初に求めようとしていた $m(2,3)$ の値が求まります。
 
 ```mermaid
-flowchart TD
-    A["m(2,3)"]
-    B["m(2,2)"]
-    C["m(2,1)"]
-    D["m(2,0)"]
+flowchart TB
 
-    A -->|"式(2)：第二の入力を1減らす"| B
-    B -->|"式(2)：第二の入力を1減らす"| C
-    C -->|"式(2)：第二の入力を1減らす"| D
+    subgraph DEF["演算 m の再帰的定義"]
+        D1["m(x,0) = 0　(1)"]
+        D2["m(x,S(y)) = m(x,y) + x　(2)"]
+    end
 
-    D -->|"式(1)"| E["m(2,0) = 0"]
-    E -->|"0に2を加える"| F["m(2,1) = 2"]
-    F -->|"2に2を加える"| G["m(2,2) = 4"]
-    G -->|"4に2を加える"| H["m(2,3) = 6"]
+    subgraph MAIN["m(2,3) の値を求める過程"]
+        direction LR
+
+        subgraph LEFT["再帰的な展開"]
+            direction TB
+            L3["m(2,3)<br/>式(2)を適用"]
+            L2["m(2,2)<br/>式(2)を適用"]
+            L1["m(2,1)<br/>式(2)を適用"]
+            L0["m(2,0)<br/>式(1)を適用"]
+
+            L3 -->|"第二の入力を1減らす"| L2
+            L2 -->|"第二の入力を1減らす"| L1
+            L1 -->|"第二の入力を1減らす"| L0
+        end
+
+        subgraph RIGHT["定義を適用して値を求める"]
+            direction TB
+            R3["式(2)：x=2, y=2<br/>m(2,3) = m(2,2) + 2<br/>= 4 + 2 = 6"]
+            R2["式(2)：x=2, y=1<br/>m(2,2) = m(2,1) + 2<br/>= 2 + 2 = 4"]
+            R1["式(2)：x=2, y=0<br/>m(2,1) = m(2,0) + 2<br/>= 0 + 2 = 2"]
+            R0["式(1)：x=2<br/>m(2,0) = 0"]
+
+            R3 <--|"結果：4"| R2
+            R2 <--|"結果：2"| R1
+            R1 <--|"結果：0"| R0
+        end
+
+        L0 --> R0
+    end
+
+    DEF ~~~ MAIN
+
+    classDef definition fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    classDef expansion fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef calculation fill:#f0fdfa,stroke:#0d9488,color:#134e4a
+    classDef basecase fill:#fff7ed,stroke:#d97706,color:#7c2d12
+
+    class D1,D2 definition
+    class L3,L2,L1 expansion
+    class R3,R2,R1 calculation
+    class L0,R0 basecase
 ```
 
 **図1：式(1)および式(2)を繰り返し適用して値を求める過程**

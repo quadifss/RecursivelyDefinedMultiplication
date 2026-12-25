@@ -798,8 +798,13 @@ q:U\to\mathbb{N}
 
 Copyright © 2026 quad ifs
 
-- Documents: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-- Source code: [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)
+Unless otherwise specified:
+
+- All documentation and figures in this repository
+  are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+- All source code in this repository
+  is licensed under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/).
 
 Non-commercial use is permitted under the terms of the respective licenses.
 
